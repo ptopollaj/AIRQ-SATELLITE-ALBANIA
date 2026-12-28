@@ -6,9 +6,10 @@
 *{box-sizing:border-box}body{margin:0;color:var(--text);background:var(--bg);font:15px Segoe UI,Arial,sans-serif}header{border-bottom:1px solid var(--line);background:#0d1f36;position:static}main,.wrap{max-width:1500px;margin:auto;padding:16px 24px}header .wrap{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}h1{font-size:clamp(19px,2vw,29px);margin:0;letter-spacing:.5px}h2{font-size:20px;margin:0 0 12px}h3{font-size:16px;margin:0 0 10px}small,.muted{color:var(--muted)}.brand small{display:block;margin-top:4px;letter-spacing:.5px}nav{display:flex;gap:6px;flex-wrap:wrap}button,select,a.action{font:inherit;color:var(--text);background:#17334f;border:1px solid #3b5b78;padding:9px 13px;border-radius:8px;cursor:pointer;text-decoration:none}button:hover,select:hover,a.action:hover{border-color:var(--accent)}button.active{background:#224e6c;border-color:var(--accent);color:white}button.primary{background:#147fa5;border-color:#46c8f5;font-weight:600}button:disabled{opacity:.5;cursor:default}button:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--gold)}.status,.controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:15px}.status{font-size:13px;color:var(--muted);padding:10px 0;border-bottom:1px solid var(--line)}.status strong{color:var(--text)}.status progress{width:130px;height:10px;accent-color:var(--accent)}.error{color:#ffb39b;display:none;white-space:pre-wrap;margin:8px 0}.controls select{min-width:150px}.controls .right{margin-left:auto}.panel{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:16px;min-width:0}.cards{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-bottom:15px}.gauge{text-align:center;padding:12px 6px;cursor:pointer;min-width:0}.gauge.active{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}.gauge strong{font-size:17px}.gauge svg{width:100%;max-width:184px;display:block;margin:auto}.gauge .desc{font-size:11px;color:var(--muted);min-height:15px}.two{display:grid;grid-template-columns:minmax(320px,.85fr) minmax(0,1.45fr);gap:15px}.charts{display:grid;grid-template-columns:1fr 1fr;gap:15px}.chart svg{width:100%;height:auto;display:block}.map svg{width:100%;max-height:510px;display:block}.charthead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.panel p{margin:8px 0;font-size:13px;color:var(--muted)}.bar{display:grid;grid-template-columns:98px 1fr 65px;gap:9px;align-items:center;margin:9px 0;font-size:13px}.track{background:#203b55;border-radius:5px;height:16px;overflow:hidden}.fill{height:100%;background:var(--accent);border-radius:5px}.bar.current .fill{background:var(--gold)}.bar button{padding:0;background:none;border:0;text-align:left;color:var(--text);font-size:13px}.bar b{text-align:right}.meta{font-size:13px;color:var(--muted);line-height:1.65;margin-bottom:14px}.pill{border:1px solid var(--line);border-radius:99px;padding:4px 9px}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:13px;white-space:nowrap}th,td{padding:10px 9px;text-align:right;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left}th{color:var(--muted)}tr.selected td{background:#203d56}footer{padding:18px 0;color:var(--muted);font-size:12px;text-align:center}.empty{padding:32px 10px;text-align:center;color:var(--muted)}
 @media(max-width:1050px){.cards{grid-template-columns:repeat(3,1fr)}.two{grid-template-columns:1fr 1.15fr}}
 @media(max-width:730px){main,.wrap{padding:12px}.two,.charts{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,1fr)}.controls .right{margin-left:0}.map svg{max-height:450px}}
+.history-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:14px 0}.history-stats>div{background:#1a3854;border:1px solid #29445f;border-radius:9px;padding:12px}.history-stats strong{display:block;font-size:18px;margin-top:6px}@media(max-width:730px){.history-stats{grid-template-columns:repeat(2,1fr)}}
 </style></head><body>
-<header><div class="wrap"><div class="brand"><h1>AIRQ SATELLITE ALBANIA</h1><small>COPERNICUS CAMS EUROPE · LRE · V6.0 ONLINE</small></div>
-<nav id="nav"><button class="active" data-tab="panel">Paneli</button><button data-tab="charts">Grafikët 72 orë</button><button data-tab="compare">Krahasimi</button><button data-tab="archive">Arkivi</button></nav></div></header>
+<header><div class="wrap"><div class="brand"><h1>AIRQ SATELLITE ALBANIA</h1><small>COPERNICUS CAMS EUROPE · LRE · V6.2 ONLINE</small></div>
+<nav id="nav"><button class="active" data-tab="panel">Paneli</button><button data-tab="charts">Grafikët 72 orë</button><button data-tab="compare">Krahasimi</button><button data-tab="history">Historiku</button><button data-tab="archive">Arkivi</button></nav></div></header>
 <main>
 <div class="status"><strong id="status">Duke nisur...</strong><progress id="progress" max="15" value="0" hidden></progress><span id="cycle"></span><span id="clock" style="margin-left:auto"></span></div>
 <div id="error" class="error"></div>
@@ -50,17 +51,97 @@ s+='<g data-city="'+id+'" role="button" tabindex="0" style="cursor:pointer"><tit
 return s+'</svg>'}
 function bars(){let list=cities.map(c=>({id:c[0],name:c[1],v:val(c[0],param)})).sort((a,b)=>(b.v??-1)-(a.v??-1));let max=Math.max(1,...list.map(c=>c.v??0));return list.map(c=>'<div class="bar '+(c.id===city?'current':'')+'"><button data-city="'+c.id+'">'+esc(c.name)+'</button><div class="track"><div class="fill" style="width:'+Math.max(0,(c.v??0)/max*100)+'%"></div></div><b>'+fmt(c.v)+'</b></div>').join('')}
 function chartPanel(k){let p=pinfo(k);return '<div class="panel chart"><div class="charthead"><h3>'+esc(p[1])+' · '+fmt(val(city,k))+' µg/m³</h3><button data-png="'+k+'">PNG</button></div><div id="chart-'+k+'">'+chart(k)+'</div></div>'}
+
+// Historiku V6.2: source is the GitHub Actions archive on the main branch.
+// Raw repository URLs avoid waiting for a GitHub Pages redeployment of generated CSVs.
+const HISTORY_BASE='https://raw.githubusercontent.com/ptopollaj/AIRQ-SATELLITE-ALBANIA/main/data/history/';
+const HISTORY_LABELS=['PM2.5','PM10','NO2','SO2','CO','O3'];
+let historyHours=24,historyRows=[],historyBusy=false,historyError='',historyMissing=0,historyFiles=0,historyRun=0,historyEnd=0;
+let historyCache=new Map();
+function localDate(ms){const f=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Tirane',year:'numeric',month:'2-digit',day:'2-digit'});const p=Object.fromEntries(f.formatToParts(ms).map(x=>[x.type,x.value]));return p.year+'-'+p.month+'-'+p.day;}
+function historyDateKeys(end,hours){let first=localDate(end-hours*3600000),last=localDate(end);let a=Date.parse(first+'T00:00:00Z'),b=Date.parse(last+'T00:00:00Z'),out=[];for(let t=a;t<=b;t+=86400000)out.push(new Date(t).toISOString().slice(0,10));return out;}
+function parseCSV(text){
+ text=text.replace(/^\uFEFF/,'');let rows=[],r=[],v='',quoted=false;
+ for(let i=0;i<text.length;i++){let c=text[i];
+  if(quoted){if(c==='"'&&text[i+1]==='"'){v+='"';i++}else if(c==='"'){quoted=false}else v+=c}
+  else if(c==='"'){quoted=true}
+  else if(c===','){r.push(v);v=''}
+  else if(c==='\n'){r.push(v.replace(/\r$/,''));rows.push(r);r=[];v=''}
+  else if(c!=='\r')v+=c;
+ }
+ if(v!==''||r.length){r.push(v);rows.push(r)}
+ if(quoted)throw Error('CSV i paplotë');
+ if(!rows.length)return [];
+ let h=rows.shift(),ix=n=>h.indexOf(n);
+ let time=ix('Model_Time_UTC'),local=ix('Model_Time_Local'),code=ix('City_ID'),fields=HISTORY_LABELS.map(n=>ix(n+'_ug_m3'));
+ if([time,local,code,...fields].some(i=>i<0))throw Error('Format CSV i panjohur');
+ return rows.filter(r=>r.length===h.length).map(r=>({t:Date.parse(r[time]),utc:r[time],local:r[local],city:r[code],values:fields.map(i=>r[i].trim()===''?null:Number(r[i]))})).filter(r=>Number.isFinite(r.t)&&cities.some(c=>c[0]===r.city));
+}
+async function fetchHistoryDay(day,force){
+ let old=historyCache.get(day);if(!force&&old&&Date.now()-old.at<120000)return old;
+ const c=new AbortController(),timer=setTimeout(()=>c.abort(),15000);
+ try{
+  let res=await fetch(HISTORY_BASE+day+'.csv?v='+Math.floor(Date.now()/60000),{cache:'no-store',signal:c.signal});
+  let result;
+  if(res.status===404)result={at:Date.now(),missing:true,rows:[]};
+  else if(!res.ok)throw Error('HTTP '+res.status);
+  else result={at:Date.now(),missing:false,rows:parseCSV(await res.text())};
+  historyCache.set(day,result);return result;
+ }finally{clearTimeout(timer)}
+}
+async function loadHistory(force=false){
+ const run=++historyRun;historyEnd=Date.now();const end=historyEnd,h=historyHours,days=historyDateKeys(end,h);
+ historyBusy=true;historyError='';historyMissing=0;historyFiles=0;historyRows=[];if(tab==='history')render();
+ const results=[];for(let i=0;i<days.length;i+=5){
+  const batch=await Promise.allSettled(days.slice(i,i+5).map(day=>fetchHistoryDay(day,force)));results.push(...batch);
+  if(run!==historyRun)return;
+ }
+ const unique=new Map();let errors=0;
+ for(const r of results){if(r.status==='rejected'){errors++;continue}if(r.value.missing){historyMissing++;continue}historyFiles++;for(const x of r.value.rows){if(x.t>end-h*3600000&&x.t<=end)unique.set(x.city+'|'+x.t,x)}}
+ historyRows=[...unique.values()].sort((a,b)=>a.t-b.t);historyBusy=false;
+ if(errors)historyError=errors+' skedarë nuk u lexuan. Kontrolloni lidhjen dhe provoni përsëri.';
+ if(tab==='history')render();
+}
+function historySelection(){const k=params.findIndex(p=>p[0]===param);return historyRows.filter(r=>r.city===city).map(r=>({...r,v:r.values[k]})).filter(r=>typeof r.v==='number'&&Number.isFinite(r.v))}
+function historyChart(points){
+ if(!points.length)return '<div class="empty">Nuk ka ende vlera të arkivuara për këtë periudhë dhe qytet.</div>';
+ const W=900,H=300,L=65,R=20,T=24,B=55,end=historyEnd,start=end-historyHours*3600000;
+ const peak=Math.max(1,...points.map(p=>p.v)),base=10**Math.floor(Math.log10(peak/4)),step=Math.ceil(peak/4/base)*base,max=step*4;
+ const X=t=>L+(t-start)/(end-start)*(W-L-R),Y=v=>H-B-v/max*(H-B-T);
+ let s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Grafiku i historikut të '+esc(pinfo(param)[1])+'">';
+ for(let i=0;i<=4;i++){let v=i*step;s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="#29445f"/><text x="'+(L-8)+'" y="'+(Y(v)+4)+'" fill="#a9c3db" text-anchor="end" font-size="12">'+Number(v.toFixed(2))+'</text>'}
+ let dt=new Intl.DateTimeFormat('sq-AL',{timeZone:'Europe/Tirane',day:'2-digit',month:'2-digit',...(historyHours===24?{hour:'2-digit',minute:'2-digit',hourCycle:'h23'}:{})});
+ for(let i=0;i<=4;i++){let t=start+(end-start)*i/4,x=X(t);s+='<line x1="'+x+'" x2="'+x+'" y1="'+T+'" y2="'+(H-B)+'" stroke="#29445f" stroke-dasharray="3 5"/><text x="'+x+'" y="'+(H-B+22)+'" text-anchor="'+(i===0?'start':i===4?'end':'middle')+'" fill="#a9c3db" font-size="12">'+esc(dt.format(t))+'</text>'}
+ let path='',prev=null;for(const p of points){const connected=prev!==null&&p.t-prev<=1.5*3600000;path+=(connected?'L':'M')+X(p.t).toFixed(1)+' '+Y(p.v).toFixed(1)+' ';prev=p.t}
+ s+='<path d="'+path+'" stroke="#52c9f5" stroke-width="2.4" fill="none"/>';
+ for(const p of points)s+='<circle cx="'+X(p.t)+'" cy="'+Y(p.v)+'" r="'+(points.length>160?2:4)+'" fill="#52c9f5"><title>'+esc(p.local)+' | '+fmt(p.v)+' µg/m³</title></circle>';
+ return s+'<text x="'+L+'" y="14" fill="#a9c3db" font-size="11">µg/m³</text><text x="'+W/2+'" y="'+(H-8)+'" text-anchor="middle" fill="#a9c3db" font-size="12">Ora lokale Tiranë · Boshllëqet nuk interpolohen</text></svg>';
+}
+function renderHistory(){
+ const points=historySelection(),n=points.length,values=points.map(p=>p.v);
+ const summary=n?[[fmt(Math.min(...values)),'Minimumi'],[fmt(values.reduce((a,b)=>a+b,0)/n),'Mesatarja e vlerave të ruajtura'],[fmt(Math.max(...values)),'Maksimumi'],[n+' / '+historyHours,'Orë me të dhëna']]:[['—','Minimumi'],['—','Mesatarja'],['—','Maksimumi'],['0 / '+historyHours,'Orë me të dhëna']];
+ let buttons=[[24,'24H'],[168,'7 DITË'],[720,'30 DITË']].map(([h,label])=>'<button class="'+(historyHours===h?'active':'')+'" data-range="'+h+'">'+label+'</button>').join('');
+ return '<div class="panel"><div class="charthead"><h2>Historiku · '+esc(info(city)[1])+' · '+esc(pinfo(param)[1])+'</h2><div class="controls" style="margin:0">'+buttons+'<button data-history-refresh="1" '+(historyBusy?'disabled':'')+'>↻ Rifresko</button><button data-history-download="1" '+(!n||historyBusy?'disabled':'')+'>CSV</button></div></div><p>Burimi: arkivi GitHub Actions · Vlerat aktuale të modelit CAMS të regjistruara çdo orë, jo matje në terren.</p><div class="history-stats">'+summary.map(([v,label])=>'<div><small>'+esc(label)+'</small><strong>'+v+(label==='Orë me të dhëna'||v==='—'?'':' µg/m³')+'</strong></div>').join('')+'</div><div class="chart">'+(historyBusy?'<div class="empty">Duke lexuar arkivin...</div>':historyChart(points))+'</div><p>'+(historyBusy?'Duke kontrolluar skedarët e periudhës...':historyFiles+' skedarë të lexuar · '+historyMissing+' ditë pa skedar arkivi · '+n+' vlera për qytetin dhe parametrin e zgjedhur.')+'</p>'+(historyError?'<p style="color:#ffb39b">'+esc(historyError)+'</p>':'')+'<p>Historiku ndërtohet gradualisht nga data e fillimit të arkivimit. Mesatarja nuk përfshin orët pa të dhëna dhe nuk është mesatare zyrtare 24-orëshe.</p><a class="action" target="_blank" rel="noopener" href="https://github.com/ptopollaj/AIRQ-SATELLITE-ALBANIA/tree/main/data/history">Hap arkivin në GitHub ↗</a></div>';
+}
+function downloadHistory(){
+ const rows=historySelection();if(!rows.length)return;
+ const body='\uFEFF'+[['Model_Time_UTC','Model_Time_Local','City_ID',HISTORY_LABELS[params.findIndex(p=>p[0]===param)]+'_ug_m3'],...rows.map(r=>[r.utc,r.local,r.city,r.v])].map(r=>r.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(',')).join('\r\n');
+ const url=URL.createObjectURL(new Blob([body],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download='CAMS_HISTORY_'+city+'_'+param+'_'+historyHours+'H.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+
+
 function render(){if(!cities.length)return;let c=info(city),d=data(city),p=pinfo(param);
 $('meta').innerHTML='<strong>'+esc(c[1])+'</strong> · '+esc(c[4])+'<br>Koordinatat: '+c[2].toFixed(4)+'° N, '+c[3].toFixed(4)+'° E · Qeliza e kthyer nga API: '+(d?Number(d.latitude).toFixed(3)+'°, '+Number(d.longitude).toFixed(3)+'°':'—')+' · Ora e modelit: '+esc(d?.current?.time?.replace('T',' ')||'—');
 if(tab==='panel')$('view').innerHTML='<div class="cards">'+params.map(gauge).join('')+'</div><p class="muted" style="font-size:12px;margin:-5px 0 14px">Shkallët e treguesve janë grafike, jo kufij shëndetësorë.</p><div class="two"><div class="panel map"><h2>Harta e monitorimit · '+esc(p[1])+'</h2>'+map()+'<p>15 pika · madhësia e pikës relative ndaj vlerës më të madhe. Klikoni qytetin. Kufiri gjeografik: Natural Earth 1:10m, i integruar në program. Jo hartë kadastrale ose interpolim i ndotjes.</p></div><div style="display:grid;gap:15px;align-content:start">'+chartPanel(param)+'<div class="panel"><h2>Krahasimi · '+esc(p[1])+' (µg/m³)</h2>'+bars()+'<p>Vlerat aktuale të modelit; mund të kenë orë të ndryshme.</p></div></div></div>';
 if(tab==='charts')$('view').innerHTML='<div class="charts">'+params.map(p=>chartPanel(p[0])).join('')+'</div>';
 if(tab==='compare')$('view').innerHTML='<div class="panel"><h2>'+esc(p[1])+' · 15 qytete (µg/m³)</h2>'+bars()+'</div><div class="panel scroll" style="margin-top:15px"><h2>Tabela e përqendrimeve aktuale (µg/m³)</h2><table><thead><tr><th>Qyteti</th><th>Ora lokale</th>'+params.map(p=>'<th>'+p[1]+'</th>').join('')+'</tr></thead><tbody>'+cities.map(c=>'<tr class="'+(c[0]===city?'selected':'')+'"><td><button data-city="'+c[0]+'">'+esc(c[1])+'</button></td><td>'+esc(data(c[0])?.current?.time?.replace('T',' ')||'—')+'</td>'+params.map(p=>'<td>'+fmt(val(c[0],p[0]))+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
-if(tab==='archive')$('view').innerHTML='<div class="panel"><h2>Të dhënat e ciklit të shfaqur</h2><p>'+esc(dataset?.id||'Nuk ka cikël të disponueshëm')+'</p>'+(dataset?'<p>'+Object.keys(dataset.results).length+'/15 pika · '+esc(dataset.collected)+'</p><div class="controls"><button data-export="current">Shkarko CSV aktual</button><button data-export="hourly">Shkarko CSV 72 orë</button><button data-export="json">Shkarko JSON</button></div>':'<p>Fillimisht shtypni Përditëso CAMS.</p>')+'<p>V6.0 nuk ruan skedarë në server. Cikli i fundit mbahet në shfletues kur hapësira lokale e lejon. Shkarkoni të dhënat për arkiv personal. Arkivi i automatizuar online parashikohet në V6.1.</p></div>';
+if(tab==='history')$('view').innerHTML=renderHistory();
+if(tab==='archive')$('view').innerHTML='<div class="panel"><h2>Të dhënat e ciklit të shfaqur</h2><p>'+esc(dataset?.id||'Nuk ka cikël të disponueshëm')+'</p>'+(dataset?'<p>'+Object.keys(dataset.results).length+'/15 pika · '+esc(dataset.collected)+'</p><div class="controls"><button data-export="current">Shkarko CSV aktual</button><button data-export="hourly">Shkarko CSV 72 orë</button><button data-export="json">Shkarko JSON</button></div>':'<p>Fillimisht shtypni Përditëso CAMS.</p>')+'<p>Cikli i shfaqur mund të shkarkohet për arkiv personal. Arkivi i automatizuar V6.1 gjendet në GitHub, te faqja Historiku.</p></div>';
 }
 function downloadPNG(k){let svg=$('chart-'+k)?.querySelector('svg');if(!svg)return;let clone=svg.cloneNode(true);clone.setAttribute('xmlns','http://www.w3.org/2000/svg');clone.setAttribute('width','1400');clone.setAttribute('height','520');let url=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(clone)],{type:'image/svg+xml;charset=utf-8'}));let image=new Image();image.onload=()=>{let canvas=document.createElement('canvas');canvas.width=1400;canvas.height=640;let ctx=canvas.getContext('2d');ctx.fillStyle='#10243d';ctx.fillRect(0,0,1400,640);ctx.fillStyle='#eef6ff';ctx.font='bold 32px Arial';ctx.fillText('AIRQ SATELLITE ALBANIA | '+info(city)[1]+' | '+pinfo(k)[1],32,42);ctx.font='20px Arial';ctx.fillStyle='#a9c3db';ctx.fillText('CAMS Europe / Open-Meteo · LRE · Ora e modelit: '+(data(city)?.current?.time||'—'),32,75);ctx.drawImage(image,0,105);let a=document.createElement('a');a.download=city+'_'+k+'_'+(dataset?.id||'V5')+'.png';a.href=canvas.toDataURL('image/png');a.click();URL.revokeObjectURL(url)};image.onerror=()=>URL.revokeObjectURL(url);image.src=url}
-$('view').addEventListener('click',e=>{let n=e.target.closest('[data-city],[data-param],[data-png],[data-export]');if(!n)return;if(n.dataset.city)setCity(n.dataset.city);if(n.dataset.param)setParam(n.dataset.param);if(n.dataset.png)downloadPNG(n.dataset.png);if(n.dataset.export)exportData(n.dataset.export)});
+$('view').addEventListener('click',e=>{let n=e.target.closest('[data-city],[data-param],[data-png],[data-export],[data-range],[data-history-refresh],[data-history-download]');if(!n)return;if(n.dataset.city)setCity(n.dataset.city);if(n.dataset.param)setParam(n.dataset.param);if(n.dataset.png)downloadPNG(n.dataset.png);if(n.dataset.export)exportData(n.dataset.export);if(n.dataset.range){historyHours=Number(n.dataset.range);loadHistory()}if(n.dataset.historyRefresh)loadHistory(true);if(n.dataset.historyDownload)downloadHistory()});
 $('view').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('g[data-city]')){e.preventDefault();setCity(e.target.dataset.city)}});
-$('nav').addEventListener('click',e=>{let b=e.target.closest('[data-tab]');if(!b)return;tab=b.dataset.tab;document.querySelectorAll('#nav button').forEach(n=>{n.classList.toggle('active',n===b);n.setAttribute('aria-current',n===b?'page':'false')});render();window.scrollTo(0,0)});
+$('nav').addEventListener('click',e=>{let b=e.target.closest('[data-tab]');if(!b)return;tab=b.dataset.tab;document.querySelectorAll('#nav button').forEach(n=>{n.classList.toggle('active',n===b);n.setAttribute('aria-current',n===b?'page':'false')});render();if(tab==='history')loadHistory();window.scrollTo(0,0)});
 $('city').onchange=e=>setCity(e.target.value);$('param').onchange=e=>setParam(e.target.value);
 
 const CACHE_KEY='lre_airq_satellite_albania_v6';
